@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h1>Hello, Flask!</h1>
+    {% for item in data %}
+        <p>{{ item.field_name }}</p>  {# Replace "field_name" with an actual field from your MongoDB document #}
+    {% endfor %}
+{% endblock %}

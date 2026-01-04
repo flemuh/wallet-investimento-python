@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<ul class="nav nav-tabs" id="myTabs">
+    {% set first_tab = true %}
+    {% for tipo_id, tipo_nome in tipos_ativo.items() %}
+        <li class="nav-item">
+            <a class="nav-link {% if first_tab %}active{% endif %}" id="tab-{{ tipo_id }}" data-toggle="tab" href="#tipo-{{ tipo_id }}" role="tab" aria-controls="tipo-{{ tipo_id }}" aria-selected="true">{{ tipo_nome[0]['tipo_nome_desc'] }}</a>
+        </li>
+        {% set first_tab = false %}
+    {% endfor %}
+</ul>
+
+<div class="tab-content">
+    {% set first_tab_content = true %}
+    {% for tipo_id, tipo_nome in tipos_ativo.items() %}
+        <div class="tab-pane fade {% if first_tab_content %}show active{% endif %}" id="tipo-{{ tipo_id }}" role="tabpanel" aria-labelledby="tab-{{ tipo_id }}">
+            <h5 class="card-title">{{ tipo_nome[0]['tipo_nome_desc'] }}</h5>
+            {% for ativo in tipo_nome %}
+                <div class="card p-1 m-2">
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">{{ ativo['ativo_nome'] }}</h6>
+                        <p class="card-text">Preço: {{ ativo['ativo_preco'] }}</p>
+                        <a href="{{ url_for('detalhes_ativo', id=ativo['_id']) }}" class="btn btn-info btn-sm">Detalhes</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% set first_tab_content = false %}
+    {% endfor %}
+</div>
+{% endblock %}
